@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор цитат — Emir Edition</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=3" />
+  <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico?v=3" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-wrapper">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">“</div>
+        <div class="brand-info">
+          <span class="brand-title">Emir Quotes</span>
+          <span class="brand-subtitle">Live API Edition</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="toggleFavPanelBtn" type="button" title="Избранные цитаты">
+          <span>Избранное</span>
+          <span class="fav-count" id="favCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Переключить тему">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Фильтр категорий -->
+    <nav class="categories" id="categoriesContainer" aria-label="Категории цитат">
+      <button class="category-pill active" data-category="all" type="button">Все</button>
+      <button class="category-pill" data-category="Мотивация" type="button">Мотивация</button>
+      <button class="category-pill" data-category="Мудрость" type="button">Мудрость</button>
+      <button class="category-pill" data-category="Успех" type="button">Успех</button>
+      <button class="category-pill" data-category="Жизнь" type="button">Жизнь</button>
+    </nav>
+
+    <!-- Карточка цитаты -->
+    <section class="quote-card" aria-live="polite">
+      <div class="quote-header">
+        <div class="quote-badges">
+          <span class="quote-tag" id="quoteCategory">Загрузка</span>
+          <span class="quote-id" id="quoteId">#--</span>
+        </div>
+        <div class="quote-mark" aria-hidden="true">”</div>
+      </div>
+
+      <!-- Сообщение об ошибке сети -->
+      <div class="error-banner hidden" id="errorBanner" role="alert"></div>
+
+      <!-- Текст и автор -->
+      <div class="quote-content" id="quoteContent">
+        <blockquote class="quote-text" id="quoteText">
+          Загружаем случайную цитату...
+        </blockquote>
+
+        <div class="quote-author-row">
+          <div class="author-avatar" id="authorInitials">EQ</div>
+          <div class="author-details">
+            <cite class="quote-author" id="quoteAuthor">—</cite>
+            <span class="quote-source" id="quoteSource">DummyJSON Quotes API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Панель кнопок -->
+      <div class="controls">
+        <div class="secondary-controls">
+          <button class="action-btn" id="copyBtn" type="button" title="Скопировать цитату">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+
+          <button class="action-btn" id="favBtn" type="button" title="Сохранить в избранное">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+
+          <a class="action-btn" id="tweetBtn" href="#" target="_blank" rel="noopener noreferrer" title="Поделиться в X / Twitter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </a>
+        </div>
+
+        <button class="primary-btn" id="newQuoteBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span id="newQuoteBtnText">Новая цитата</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Панель избранного -->
+    <section class="favorites-panel" id="favoritesPanel">
+      <div class="favorites-header">
+        <span>Сохранённые цитаты</span>
+      </div>
+      <div class="favorites-list" id="favoritesList"></div>
+    </section>
+
+    <p class="hint">Нажмите <kbd>Пробел</kbd>, чтобы загрузить новую цитату из API</p>
+  </main>
+
+  <div class="toast" id="toast">Скопировано в буфер обмена</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
